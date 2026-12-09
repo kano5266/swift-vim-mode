@@ -80,4 +80,6 @@ runs vim.js's suite against the engine, the text view's own cases on TextKit 1 a
 
 ## Licence
 
-MIT, as is vim.js, which VimMode is ported from (CodeMirror's vim mode, by Marijn Haverbeke and others). See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
+
+VimMode is ported from CodeMirror's vim mode (vim.js, by Marijn Haverbeke and others), also MIT. Its notice is in [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES).
