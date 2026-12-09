@@ -925,7 +925,6 @@ final class Editor {
     state.currentNotificationClose?()
     state.currentNotificationClose = next
   }
-  @discardableResult
   func openNotification(_ template: Elt, bottom: Bool = false, duration: Double? = nil) -> () -> Void {
     var closed = false, timer = 0
     let duration = duration ?? 5000
@@ -945,7 +944,6 @@ final class Editor {
     return close
   }
   /// A template with no input ("recording @a") is a message that stays until it is closed.
-  @discardableResult
   func openDialog(_ template: Elt, _ callback: ((String) -> Void)?, _ options: DialogOptions = DialogOptions()) -> (String?) -> Void {
     closeNotification(nil)
     wrapper.appendChild(template)

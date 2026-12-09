@@ -13,7 +13,7 @@ VimMode is a Swift port of CodeMirror's vim mode (vim.js), the one many web edit
 
 ## Requirements
 
-macOS 26 or later, and Swift 6.2.
+macOS 13 or later, and Swift 6.2 (Xcode 26). Its tests pass on macOS 15, 26 and 27; GitHub has no older Macs to run them on.
 
 ## Install
 

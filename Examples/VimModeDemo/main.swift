@@ -43,7 +43,7 @@ import VimMode
     window.center()
     window.makeKeyAndOrderFront(nil)
     window.makeFirstResponder(text)
-    NSApp.activate()
+    if #available(macOS 14, *) { NSApp.activate() } else { NSApp.activate(ignoringOtherApps: true) }
   }
 
   func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }

@@ -196,7 +196,7 @@ extension Vim {
       }
       cm.state.closeVimNotification = cm.openNotification(pre, bottom: true, duration: 0)
     } else {
-      cm.openNotification(pre, bottom: true, duration: (duration ?? 0) != 0 ? duration! : 15000)
+      _ = cm.openNotification(pre, bottom: true, duration: (duration ?? 0) != 0 ? duration! : 15000)
     }
   }
   func makePrompt(_ prefix: DomPart, _ desc: DomPart? = nil) -> Elt {
@@ -220,7 +220,7 @@ extension Vim {
       return
     }
     let template = makePrompt(options.prefix, options.desc)
-    cm.openDialog(template, options.onClose, DialogOptions(
+    _ = cm.openDialog(template, options.onClose, DialogOptions(
       onKeyDown: options.onKeyDown, onKeyUp: options.onKeyUp,
       bottom: true, selectValueOnOpen: false, value: options.value))
   }

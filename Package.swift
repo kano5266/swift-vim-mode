@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
   name: "VimMode",
-  platforms: [.macOS("26.0")],
+  platforms: [.macOS(.v13)],
   products: [.library(name: "VimMode", targets: ["VimMode"])],
   targets: [
     .target(name: "VimMode", exclude: ["DEVIATIONS.md"], swiftSettings: [.defaultIsolation(MainActor.self)]),

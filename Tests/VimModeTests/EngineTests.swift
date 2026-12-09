@@ -13,6 +13,9 @@ import Testing
     "vim_._insert_o_indent", "vim_HML", "vim_zt==z<CR>", "vim_ex_map_key2key_to_colon", "vim_<C-c>copy",
   ]
 
+  /// Of knownFailures, these pass on macOS 15 and fail on macOS 26 and 27.
+  static let passOnSomeSystems: Set<String> = ["vim_HML", "vim_zt==z<CR>"]
+
   init() { VimTextView.pasteboard = NSPasteboard(name: NSPasteboard.Name("VimModeTests")) }
 
   static func resource(_ name: String) -> (text: String, url: URL) {
@@ -35,7 +38,7 @@ import Testing
     for r in results {
       let known = Self.knownFailures.contains(r.name)
       if let error = r.error, !known, !r.expectedFail { Issue.record("\(r.name): \(error)") }
-      if r.error == nil && known { Issue.record("\(r.name) passes now: take it off knownFailures") }
+      if r.error == nil && known && !Self.passOnSomeSystems.contains(r.name) { Issue.record("\(r.name) passes now: take it off knownFailures") }
     }
   }
 
