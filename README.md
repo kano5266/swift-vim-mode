@@ -1,5 +1,8 @@
 # VimMode
 
+[![Swift versions](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fkano5266%2Fswift-vim-mode%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/kano5266/swift-vim-mode)
+[![Platforms](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fkano5266%2Fswift-vim-mode%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/kano5266/swift-vim-mode)
+
 Vim's keys in an NSTextView, in Swift.
 
 VimMode is a Swift port of CodeMirror's vim mode (vim.js), the one many web editors use, made to run inside AppKit's own text view. It has normal, insert, replace and visual modes (characters, lines and blocks), operators and motions with counts, text objects, registers, marks, macros, `.` to repeat, search, and ex commands such as `:s`, `:g`, `:sort`, `:normal` and `:map`.
