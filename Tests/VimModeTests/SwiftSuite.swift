@@ -8,6 +8,7 @@ import JavaScriptCore
 final class SwiftSuite {
   let context = JSContext()!
   var lastError: String?
+  private var reporting = false
   private var harnesses: [Int: Harness] = [:]
   private var ids: [ObjectIdentifier: Int] = [:]
   private var nextId = 1
@@ -17,6 +18,10 @@ final class SwiftSuite {
   init(facade: String) {
     context.name = "vim suite (Swift engine)"
     context.exceptionHandler = { [unowned self] _, exception in
+      /* toString runs JavaScript, and a throw there calls this handler again (VimEngine's) */
+      guard !self.reporting else { return }
+      self.reporting = true
+      defer { self.reporting = false }
       let message = exception?.toString() ?? "?"
       self.lastError = message
       FileHandle.standardError.write("JavaScript: \(message)\n".data(using: .utf8)!)

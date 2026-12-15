@@ -178,6 +178,7 @@ enum SelfTest {
     Case(name: "Ctrl-r redoes it", text: "hello", keys: "ifoo bar<Esc>u<C-r>", expect: "foo barhello"),
     Case(name: "u undoes the last insert only", text: "x", keys: "ifoo<Esc>abar<Esc>u", expect: "foox"),
     Case(name: "u undoes one command at a time", text: "abc", keys: "xxu", expect: "bc"),
+    Case(name: "2u goes past a step that changed nothing", text: "abc", keys: "o<Esc><C-v>I<C-u><Esc>2u", expect: "abc"),
     Case(name: "cw and its insert are one step", text: "one two", keys: "cwONE<Esc>u", expect: "one two"),
     /* an insert's step broken as vim breaks it (an arrow, :help ins-special-special) and as CodeMirror's history does (a
        pause, an edit away from the last one); with vim off the same */
